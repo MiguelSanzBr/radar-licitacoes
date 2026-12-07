@@ -43,7 +43,7 @@ RUN mods="$(jdeps --ignore-missing-deps --multi-release 25 --print-module-deps \
  && jlink --add-modules "${mods},${extra}" \
       --strip-debug --no-man-pages --no-header-files --compress zip-9 --output /jre
 
-FROM alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a AS runtime
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 RUN addgroup -g 10001 radar && adduser -D -u 10001 -G radar -H -s /sbin/nologin radar
 ENV JAVA_HOME=/opt/jre PATH=/opt/jre/bin:$PATH
 COPY --from=jre /jre /opt/jre
